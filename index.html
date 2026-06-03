@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dashboard UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animations -->
+    <div class="bg-wrap">
+        <div class="ambient-glow wave-1"></div>
+        <div class="ambient-glow wave-2"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+    
+    <!-- Centered Tablet UI -->
+    <div class="tablet-frame">
+        
+        <!-- Sidebar Left -->
+        <aside class="sidebar-left">
+            <div class="sidebar-menu">
+                <div class="sidebar-logo">
+                    <img src="logo_s5.webp" alt="logo" class="sidebar-logo-img" width="70" height="70">
+                </div>
+                <div class="icon-slot active" data-target="home"><i class="fa-solid fa-house"></i></div>
+                <div class="icon-slot" data-target="gallery-view"><i class="fa-solid fa-image"></i></div>
+                <div class="icon-slot" data-target="rules-basic"><i class="fa-solid fa-book"></i></div>
+            </div>
+            <div class="sidebar-bottom">
+                <button class="icon-slot" id="theme-toggle"><i class="fa-solid fa-circle-half-stroke"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <nav class="nav-links">
+                    <button class="nav-btn active" data-target="home">Home</button>
+                    <button class="nav-btn" data-target="rules-basic">Rules Basic</button>
+                    <button class="nav-btn" data-target="rules-legal">Rules Legal</button>
+                    <button class="nav-btn" data-target="rules-illegal">Rules Illegal</button>
+                    <button class="nav-btn" data-target="rules-streamers">Rules Streamers</button>
+                    <button class="nav-btn" data-target="new-rules">New Rules</button>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box" style="position:relative;">
+                        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="search-input" placeholder="Search rules..." autocomplete="off">
+                        <div id="search-results" class="search-results"></div>
+                    </div>
+                    <div class="img-placeholder profile-img">
+                        <!-- 🟢 PASTE YOUR TOP-RIGHT PROFILE LINK BELOW 🟢 -->
+                        <img src="logo_s5.webp" alt="profile">
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-scroll">
+                
+                <!-- HOME VIEW -->
+                <div class="view-section active" id="home">
+                    <div class="dashboard">
+                        
+                        <!-- Left Column (Featured & Grids) -->
+                        <div class="dash-left">
+                            <div class="hero-banner">
+                                <div class="hero-bg">
+                                    <!-- 🟢 PASTE HERO BACKGROUND LINK BELOW 🟢 -->
+                                    <img src="hero_bg.webp" alt="bg">
+                                </div>
+                                <div class="hero-content">
+                                    <h1>NOLIFE ROLEPLAY</h1>
+                                    <p>Welcome to our server, NOLIFE Season 5.</p>
+                                    <div class="reviews">
+                                        <div class="img-placeholder reviewer-avatars">
+                                            <img src="interaction_bgd.webp" alt="avatars">
+                                        </div>
+                                        <div class="stars-row" style="color: #fca311; display: inline-flex; gap: 2px; margin-right: 8px; margin-left: 8px; font-size: 10px;">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-character">
+                                    <!-- 🟢 PASTE CHARACTER PNG LINK BELOW (TRANSPARENT WORKS BEST) 🟢 -->
+                                    <img src="logo_s5.webp" alt="character">
+                                </div>
+                            </div>
+                            
+                            <div class="section-title-row">
+                                <h2>Server Characters</h2>
+                            </div>
+                            
+                            <div class="new-games-grid">
+                                <div class="game-card">
+                                    <div class="card-img">
+                                        <img src="char_big_boss.webp" alt="char">
+                                    </div>
+                                    <div class="card-overlay">
+                                        <h4>BIG BOSS</h4>
+                                    </div>
+                                </div>
+                                <div class="game-card">
+                                    <div class="card-img">
+                                        <img src="char_pg_boss.webp" alt="char">
+                                    </div>
+                                    <div class="card-overlay">
+                                        <h4>PG BOSS</h4>
+                                    </div>
+                                </div>
+                                <div class="game-card">
+                                    <div class="card-img">
+                                        <img src="char_chinwi_boss.webp" alt="char">
+                                    </div>
+                                    <div class="card-overlay">
+                                        <h4>CHINWI BOSS</h4>
+                                    </div>
+                                </div>
+                                <div class="slider-btn">›</div>
+                            </div>
+
+                            <div class="section-title-row mt-mod">
+                                <h2>Official Socials</h2>
+                            </div>
+                            
+                            <div class="socials-grid">
+                                <a href="https://discord.gg/u7raVaBj4Q" class="social-btn discord" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-image"></i>
+                                    Discord
+                                </a>
+                                <a href="https://www.instagram.com/_nolife_rp/" class="social-btn insta" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-image"></i>
+                                    Instagram
+                                </a>
+                                <a href="https://www.tiktok.com/@nolifes2" class="social-btn tiktok" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-image"></i>
+                                    TikTok
+                                </a>
+                                <a href="https://www.youtube.com/@NOLIFEROLEPLAY2" class="social-btn youtube" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-image"></i>
+                                    YouTube
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column (List & Stats) -->
+                        <div class="dash-right">
+                            <div class="game-list">
+                                <div class="list-item">
+                                    <div class="img-placeholder item-img">
+                                        <img src="logo_s1.webp" alt="game">
+                                    </div>
+                                    <div class="item-txt">
+                                        <h5>SEASON 1</h5>
+                                        <span>OUR LOGO FOR THE SEASON 1</span>
+                                    </div>
+                                    <div class="arr">›</div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="img-placeholder item-img">
+                                        <img src="logo_s234.webp" alt="game">
+                                    </div>
+                                    <div class="item-txt">
+                                        <h5>SEASON 2/3/4</h5>
+                                        <span>OUR LOGO FOR THE SEASON 2 AND 3 AND 4</span>
+                                    </div>
+                                    <div class="arr">›</div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="img-placeholder item-img">
+                                        <img src="logo_s5.webp" alt="game">
+                                    </div>
+                                    <div class="item-txt">
+                                        <h5>SEASON 5</h5>
+                                        <span>OUR LOGO FOR THE SEASON 5</span>
+                                    </div>
+                                    <div class="arr">›</div>
+                                </div>
+                            </div><!-- end .game-list -->
+
+                            <div class="section-title-row mt-pad">
+                                <h2>Sound System</h2>
+                            </div>
+
+                            <!-- ════ HORIZONTAL MUSIC PLAYER ════ -->
+                            <div class="mp-card" id="mp-card">
+                                <!-- Ambient blobs -->
+                                <div class="mp-blob mp-blob-1"></div>
+                                <div class="mp-blob mp-blob-2"></div>
+
+                                <!-- LEFT: Album art -->
+                                <div class="mp-art-col">
+                                    <div class="mp-disc-wrap" id="mp-disc-wrap">
+                                        <div class="mp-disc-ring mp-ring-outer"></div>
+                                        <div class="mp-disc-ring mp-ring-mid"></div>
+                                        <img src="logo_s5.webp" alt="cover" class="mp-disc-img" id="track-cover">
+                                        <div class="mp-disc-hole"></div>
+                                    </div>
+                                </div>
+
+                                <!-- CENTER: info + EQ + progress -->
+                                <div class="mp-center-col">
+                                    <div class="mp-top-row">
+                                        <div class="mp-title" id="track-title">NOLIFE</div>
+                                        <div class="mp-artist" id="track-artist">NOLIFE RP</div>
+                                    </div>
+
+                                    <!-- Waveform EQ -->
+                                    <div class="mp-eq" id="equalizer">
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                        <div class="mp-eq-bar"></div><div class="mp-eq-bar"></div>
+                                    </div>
+
+                                    <!-- Progress bar -->
+                                    <div class="mp-progress-row">
+                                        <span class="mp-time" id="current-time">0:00</span>
+                                        <div class="mp-seek-track" id="seek-bar">
+                                            <div class="mp-seek-fill" id="seek-fill"></div>
+                                            <div class="mp-seek-thumb" id="seek-thumb"></div>
+                                        </div>
+                                        <span class="mp-time" id="duration-time">0:00</span>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT: play + volume -->
+                                <div class="mp-right-col">
+                                    <button class="mp-play-btn" id="play-pause-btn" title="Play / Pause">
+                                        <span class="mp-play-pulse"></span>
+                                        <i class="fa-solid fa-play" id="play-icon"></i>
+                                    </button>
+                                    <div class="mp-vol-row">
+                                        <button class="mp-vol-icon-btn" id="mute-btn" title="Mute">
+                                            <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+                                        </button>
+                                        <input type="range" id="volume-slider" class="mp-vol-slider"
+                                               min="0" max="100" value="10" step="1">
+                                        <span class="mp-vol-pct" id="vol-label">10%</span>
+                                    </div>
+                                </div>
+
+                                <audio id="nolife-audio" preload="none"></audio>
+                            </div><!-- end .mp-card -->
+
+                        </div><!-- end .dash-right -->
+                    </div><!-- end .dashboard -->
+                </div><!-- end #home view-section -->
+
+                <!-- RULES: BASIC VIEW -->
+                <div class="view-section rules-view" id="rules-basic">
+                    <div class="rules-header">Rules Basic</div>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ COMMON COURTESY</h4>
+                            <p>➣ ILA TRA LIK CHI PROBLEME M𝟯A CHI WAHED F LRP OULA HRP KHASK TB𝟵A M𝟳TARM RASK WAKHA HOWA YKHROJ L𝟯AYB 𝟳AWL NTA TB𝟵A M RESPECTI LWAD𝟯IA, LA DAR LIK CHI HAJAwST L RP KML L ACTION DiALK W DiK SA𝟯A AJI L NEED HELP W N𝟳LO LIK LMOUCHKIL</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ AFK RP</h4>
+                            <p>➣ MAMNO𝟯 TMCHi AFK WST L RP BACH T EVITI WAHED SITUATION , OULA TDREB ALT f𝟰 BACH T EVITI wAHED LA SCENE OULA CHi MOCHKiL 𝟯NDK f LRP</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ FAIRPLAY RP</h4>
+                            <p>➣ 𝟳AWL TKOUN FAirPLAy L MAXiMUM (LA KANE CHI wAHED TOXiC M𝟯AK KOUNE TOXiC M𝟯AH NORMAL , LA KANE CHi wAHED DRAyF M𝟯AK wLA M𝟳TARmK f L RP 𝟳AwL MATOXiCACh 𝟯LiH w L𝟯B RP DiAlK LOGiQUE w COHERENT)</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ POWER GAMING</h4>
+                            <p>➣ 𝟯NDK 𝟳A𝟵 TN𝟵Z B TOMOBiLE OULA TDiR CONTENT DiALK BDAK NAw𝟯 DiAl TN𝟵AZ wAlAKine MAMNO𝟯 TN𝟵Z MN 𝟭𝟬 EME ETAG OULA MN SMA w Tw𝟵F TGOL LiA NORMAL ( MATKOUNCH SUPERMAN 𝟯AwTANi )</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ META GAMING</h4>
+                            <p>➣ AYi HAJA DRTOH𝘢 wL𝘢 BLANiTOH𝘢 wL𝘢 CHi INFO JBTiH𝘢 HRP w ST𝟯MLTiH𝘢 ATBANN𝘢 𝟯LiH𝘢</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RDM (Random Death Match)</h4>
+                            <p>➣ MAMNO𝟯 TJi w TBDA T𝘢y𝟳 f BNADEm BiDOUN SABAB</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ NO FEAR</h4>
+                            <p>➣ KHASK TKHAF 𝟯LA 𝟳yATK f CHi MAw𝘢𝟵iF w T𝟯Ti 𝟵iM𝘢 L𝟳Ay𝘢T Di𝘢l PERSO Di𝘢Lk</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ MASS RP </h4>
+                            <p>➣ 𝟳TARm L MASS RP f SERVER , LA DRTi CHi HAJA f wADi𝟳 NAHAr 𝟯RF RA LMDiN𝘢 FiH𝘢 𝟱 𝟬𝟬𝟬 𝟬𝟬𝟬 Di𝘢l SOKKAN , w MACHi AJi w DKHOL L 𝟳OM𝘢 Di𝘢l CHi GANG OULA CHi COMiCO w B𝟳ALA MATR𝘢 wAlO</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ BREAKING CHARACTER</h4>
+                            <p>➣ MAMNO𝟯 TKHROJ 𝟯L𝘢 L CHARACTER DiALK wST L RP , B𝟵𝘢 f L CHARACTERE DiALK HTA TSSALi LACTiON OULA SESSiON RP DiALK</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ CHEAT OR GLITCH</h4>
+                            <p>➣ AYi wAHED KAyTCHEATi OULA KAyTs𝟯mL GLiTCH OULA L𝟵𝘢 GLiTCH w MAREPORT𝘢HCH OULA ST𝟯MLTi CHi DUPLiC GHADi TmCHi PERMA BAN</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ HRP VOCAL</h4>
+                            <p>➣ MAMNO𝟯 TKOUNOU GALSSiN f DiSCORD w MRPiN f SERVER OULA THDRO HRP wST SERVER</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ OFFENSIVE RP</h4>
+                            <p>➣ MAMNO𝟯 TB𝟵A TOXiCA 𝟯L𝘢 NASS f LRP wAKH𝘢 TKOUN AKBAR GANGSTER w 𝟵TAL L𝟯B ROLE DiALK BLAM𝘢 TGOL CHi HADRA TOXiC BZZAF OULA TB𝟵A TGHA 𝟯L𝘢 BNADEm Li MADAR LiK wAlO</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ FORCE RP</h4>
+                            <p>➣ MAMNO𝟯 T FORCi CHi SCENE OULA CHi HAJA 𝟯L𝘢 AYi PLAYER , AYi HAJA BGHiTi TDiRH𝘢 L CHi wAHED KHASHA TKOUN CHwiy𝘢 LOGiQUE</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ WIPE</h4>
+                            <p>➣ MAMNO𝟯 T𝟯Ti L ITEm DiALK L CHi wAHED SA𝟳BK LA KNTi ATMOUT RP OULA KNTi ATwiPi PERSO DiALK BACH TJi B wAHED JDiD</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ REVENGE RP</h4>
+                            <p>➣ LA Ty𝟳K CHi wAHED MACHi TmCHi TB𝟵A 𝟯ASSR 𝟯LiH OULA TRJ𝟯 LACTiON BACH Ty𝟳O , SiR L𝟯B RP DiALK w 𝟳AwL LA BGHiTi NTA𝟵m L𝟯BH𝘢 LOGiQUE</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ BACK TO SAFEZONE</h4>
+                            <p>➣ MATHRBCH MN ACTiON L SBiTAR OULA AYi SAFE ZONE MDKOR𝘢 LFO𝟵</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ MASK RP</h4>
+                            <p>➣ LA 𝟯RFTi CHi wAHED T𝟳T MASK DiALO MATGOLCH SMiYTO OULA DiR RASSK 𝟯ARFO CHKOUNE MN GHiR LA KANOU 𝟯NDK CHi PREUVES ANAHO HADAK HOwA</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ TROLL RP</h4>
+                            <p>➣ T𝟵DR TL𝟯B CONTENT KiF MA BGHiTi w𝘢l𝘢Kine MATROLLiCH OULA ATBANA , PS : BNTi f CHi STREAM BLAM𝘢 t REPORT𝘢 RAK ATBANA</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ CAR KILL</h4>
+                            <p>➣ MAMNO𝟯 TDRB OULA T𝟵TL CHi wAHED B TOMOBiL𝘢 OULA AYi VEHiCULE</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ FREE KILL</h4>
+                            <p>➣ MAMNO𝟯 T𝟵TEL BNADm  GHiR HAKAK</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RESPECT ADMINS</h4>
+                            <p>➣ RESPECT LES ADMiNS KiF MA HOMA KAyRESPECTiwK RAHOM KHDAMiN BACH NTA TL𝟯B 𝟯L𝘢 KHATRK</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RESPECT SERVER</h4>
+                            <p>➣ AYi wAHED DiSRESPECTA SERVER OULA DEVELOPPER AYTBANA PERMA</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RESPECT LBNAT</h4>
+                            <p>➣ MATy𝟳CH LHDRA M𝟯A LBNAT MNGHiR LA HiA KHSRAT M𝟯AK LHDR𝘢</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RESPECT FOR EVERYONE</h4>
+                            <p>➣ RESPECT DRARi LA KNTi BENT w DRARi DRAyFiN M𝟯AK MAT𝟯AyRiHOMCh w MATSBiHOMCH KiF MA HOMA 𝟯LiHOM RULES HTA NTOMA 𝟯LiKOM RULES 𝟳iT 𝟳NA 𝟯NDN𝘢 LMOSS𝘢w𝘢T</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RULES: LEGAL VIEW -->
+                <div class="view-section rules-view" id="rules-legal">
+                    <div class="rules-header">Rules Legal</div>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 1</h4>
+                            <p>➤ ila kan chiwa𝟳d khdam f job intedit to𝟵f 𝟯lih</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 2</h4>
+                            <p>➤ interdit tlbas labsa dyal chi job onta makhdamch</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 3</h4>
+                            <p>➤ interdit fight bchi labsa mn ghir labsa dyal gang dyalk</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 4</h4>
+                            <p>➤ interdit thaz tamobile dyal chi job</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 5</h4>
+                            <p>➤ interdit drab bihom stor awla porsuit</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 6</h4>
+                            <p>➤ interdit tkharej chi items mn job dyalk o t𝟯tihom for free l chi player</p>
+                        </div>
+                    </div>
+            </div>
+
+                <!-- RULES: ILLEGAL VIEW -->
+                <div class="view-section rules-view" id="rules-illegal">
+                    <div class="rules-header">Rules Illegal</div>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 1</h4>
+                            <p>➤ ma3ndkch l7a9 tdkhl chi civile l gang , tjibo mn server otdkhlo m3ak gang</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 2</h4>
+                            <p>➤ gangster ma3ndoch l7a9 idir power dyalo 3la civile</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 3</h4>
+                            <p>➤ fight f lmdina max 5-7 player , mn ghir war possible all player gang ikono 7adrin</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 4</h4>
+                            <p>➤ ila mti fchi driba dyal chi gang = wipe ( ila dkhlti bla invitation = wipe ) (ila dkhlti b invitaion khask darori clip )</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 5</h4>
+                            <p>➤ ila ma3tatkch mafia project , ma3ndkch l7a9 tmna3 chi wa7d idkhl lih , ma7el lmafia ma3ayahch lik</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 6</h4>
+                            <p>➤ ila kant fight bin 2 gang , o ta7o kamlin hadok li mfayti m3ahom , ma3ndkch l7e9 dir lchi wa7d escort wakha tkon kat3rfo awla wakha tkon ghatdir l medic , 3ndk l7e9 tdi ghir s7abek</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 7</h4>
+                            <p>➤ ila galik police w9af o maw9ftich , 3ndo l7a9 itiri fik o itay7ek</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 8</h4>
+                            <p>➤ ila 3ndk bzaf dlmachakil m3a police o jam3o 3Lik data bzaf 3Ndhom l7a9 idiro 3lik swat</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 9</h4>
+                            <p>➤ bach tkon gang machi darori tkon darb color dyal gang , i9der ikon ghir chi7aja spesific katw7dkom</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 10</h4>
+                            <p>➤ ila hez 3Lik chiwa7d sla7 onta f tamobile o mchiti dimariti = ban</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 11</h4>
+                            <p>➤ ila mti 3ndk cooldown 20 minute + ayi blasa fiha fight b3d mnha taysal lik cooldown</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 12</h4>
+                            <p>➤ ayi fight kayna darori khask recorde</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 13</h4>
+                            <p>➤ ila kan mochkil bin 2 gang , ma3ndkomch l7a9 tfaytiw , takat3tikom mafia chno solution</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 14</h4>
+                            <p>➤ ayi fight kaykon bin gang vs gang , khas darori ikon OG present fihom</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 15</h4>
+                            <p>➤ interdit dir les emote f fight</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 16</h4>
+                            <p>➤ ALT f4 west scene bach maymchich lik weapon = ban &amp; wipe</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 17</h4>
+                            <p>➤ ayi roobery drtiha maymknch t3ti les items lchi wa7d , ta kaysali porsuite 3ad imkn t givihom lchiwa7d</p>
+                        </div>
+                    </div>
+                </div>
+
+<!-- RULES: STREAMERS VIEW -->
+                <div class="view-section rules-view" id="rules-streamers">
+                    <div class="rules-header">Rules Streamers</div>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 1</h4>
+                            <p>➤ interdit dwi 3la chiwa7d blkhayb f server , respect all player f server</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 2</h4>
+                            <p>➤ interdit tgol 3la chiwa7d cheater</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 3</h4>
+                            <p>➤ interdit tsab chi admin awla trool b admin</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 4</h4>
+                            <p>➤ Interdit tgol streame snipe ( report o khli admin itkalef )</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 5</h4>
+                            <p>➤ interdit t rp ka2aned streamers , b7alk b7al all player</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 6</h4>
+                            <p>➣ MODERATION : STREAMER HOWA LMS𝟮OL 𝟯LA CHAT DIALO ! ILA 𝟯AYRO CHI WAHED OULA T𝟯ASSBO 𝟯LA CHI WAHED KHAS STREAMER YCALMIHOM W YT𝟳ML LMS𝟮OLIA</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 7</h4>
+                            <p>➣ L𝟳I𝟵D : 𝟳AWL MAXIMUM MAT𝟳𝟵DCH VIEWERS DIALK 𝟯LA CHI WAHED HRP ( DAR LIK CHI HAJA F RP OULA HRP ) MA KHASKCH T𝟳RCH CHAT DIALK 𝟯LA HTA CHI WAHED</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 8</h4>
+                            <p>➣ LES INFOS : MAMNOU𝟯 TST𝟯ML INFOS LI KAY𝟯TIWK VIEWERS DIALK ! EVITI T𝟵RA LES INFOS HRP F CHAT ( KOUN PRO STREAMER ) KHASK TKOUNE MASTER OF YOUR STREAM !</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 9</h4>
+                            <p>➣ SERVER IMAGE : GHADI TDWZ M𝟯ANA AW𝟵AT ZWINA W MOMKIN TDWZ AW𝟵AT AY𝟯ASBOK OULA MACHAKIL W KATRA</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 10</h4>
+                            <p>➣ STREAM : MAMNOU𝟯 T STREAMI REUNION OULA AYI RP PROBLEM OULA STAF MEETING !</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>Rules 11</h4>
+                            <p>➣ RESPECT : MAMNOU TJBD SMIYA DIAL CHI STREAMER ( B SMIYTO RP OULA HRP ) LA MAKNTICH KAT𝟯RFO OULA MTAF𝟵 ATDIR M𝟯AH SCENE !</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW RULES VIEW -->
+                <div class="view-section rules-view" id="new-rules">
+                    <div class="rules-header">New Rules</div>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-glow"></div>
+                            <h4>➤ RECENT UPDATES</h4>
+                            <p>➣ Soon...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY VIEW -->
+                <div class="view-section gallery-view" id="gallery-view">
+                    <div class="gallery-header">
+                        <h1>Server Gallery</h1>
+                        <p>Explore our server through screenshots and gameplay videos</p>
+                    </div>
+                    <div class="gallery-tabs">
+                        <button class="gallery-tab active" data-filter="all">All</button>
+                        <button class="gallery-tab" data-filter="video">Videos</button>
+                        <button class="gallery-tab" data-filter="image">Screenshots</button>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item video" data-category="video">
+                            <div class="gallery-thumb">
+                                <video src="https://cdn.discordapp.com/attachments/1081106211350515793/1329668148563152979/TRAILER_NO_LIFE.mp4?ex=6a2055b6&is=6a1f0436&hm=f131c974feba69dfd697d543c2bd249fe80f1d0bf72fd0edbb8eec02813e6554&" muted loop playsinline></video>
+                                <div class="play-overlay">
+                                    <span class="play-icon">▶</span>
+                                </div>
+                                <div class="gallery-badge">VIDEO</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>SEASON 1 TRAILER</h3>
+                                <span>2:34</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-category="image">
+                            <div class="gallery-thumb">
+                                <img src="gal_downtown.webp" alt="img">
+                                <div class="gallery-badge">IMAGE</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Downtown View</h3>
+                                <span>Screenshot</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-category="image">
+                            <div class="gallery-thumb">
+                                <img src="gal_racing.webp" alt="img">
+                                <div class="gallery-badge">IMAGE</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Night Racing</h3>
+                                <span>Screenshot</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item video" data-category="video">
+                            <div class="gallery-thumb">
+                                <video src="https://cdn.discordapp.com/attachments/1081106211350515793/1297970366010097726/tttt.mp4?ex=6a20601a&is=6a1f0e9a&hm=d24691e3e265953acb2d05e68c2874545f232db16e835b5f7a7442de7a203317&" muted loop playsinline></video>
+                                <div class="play-overlay">
+                                    <span class="play-icon">▶</span>
+                                </div>
+                                <div class="gallery-badge">VIDEO</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Community Event</h3>
+                                <span>5:12</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-category="image">
+                            <div class="gallery-thumb">
+                                <img src="gal_police.webp" alt="img">
+                                <div class="gallery-badge">IMAGE</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Police Chase</h3>
+                                <span>Screenshot</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-category="image">
+                            <div class="gallery-thumb">
+                                <img src="gal_heist.webp" alt="img">
+                                <div class="gallery-badge">IMAGE</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Heist Scene</h3>
+                                <span>Screenshot</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item video" data-category="video">
+                            <div class="gallery-thumb">
+                                <video src="https://cdn.discordapp.com/attachments/1081106211350515793/1271601574455541791/official_trailer_nolife_2.mp4?ex=6a20afc0&is=6a1f5e40&hm=b28a1519e31d60a4da34c880307c127f1a5e58527a96408ae8185aeea9789e66&" muted loop playsinline></video>
+                                <div class="play-overlay">
+                                    <span class="play-icon">▶</span>
+                                </div>
+                                <div class="gallery-badge">VIDEO</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>SEASON 2 TRAILER</h3>
+                                <span>8:45</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-category="image">
+                            <div class="gallery-thumb">
+                                <img src="gal_cars.webp" alt="img">
+                                <div class="gallery-badge">IMAGE</div>
+                            </div>
+                            <div class="gallery-info">
+                                <h3>Custom Cars</h3>
+                                <span>Screenshot</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEWS VIEW -->
+                <div class="view-section news-view" id="news-view">
+                    <div class="rules-header">Season Updates & News</div>
+                    <div class="news-list">
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img src="https://placehold.co/300x200/1a1115/444?text=NEW+ADDONS" alt="news">
+                            </div>
+                            <div class="news-content">
+                                <div class="news-date">June 3, 2026</div>
+                                <h3>New Season Addons Released</h3>
+                                <p>We've just released exciting new addons for the server including custom vehicles, new weapons, exclusive skins, and much more. These addons are designed to enhance your roleplay experience with unique features and improved gameplay mechanics.</p>
+                                <button class="read-more">View All Addons</button>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img src="https://placehold.co/300x200/1a1115/444?text=SEASON+3" alt="news">
+                            </div>
+                            <div class="news-content">
+                                <div class="news-date">May 28, 2026</div>
+                                <h3>Season 3 Announcement</h3>
+                                <p>Get ready for Season 3! We're introducing a completely new map expansion, fresh character customization options, and revolutionary gameplay systems. The update will bring over 50 new features and improvements to the server.</p>
+                                <button class="read-more">Read Season 3 Details</button>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img src="https://placehold.co/300x200/1a1115/444?text=NEW+FEATURES" alt="news">
+                            </div>
+                            <div class="news-content">
+                                <div class="news-date">May 15, 2026</div>
+                                <h3>New Features Coming Soon</h3>
+                                <p>We're working on several major features including a new economy system, improved housing mechanics, advanced job systems, and much more. Stay tuned for more announcements and release dates.</p>
+                                <button class="read-more">View Feature Roadmap</button>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img src="https://placehold.co/300x200/1a1115/444?text=COMMUNITY" alt="news">
+                            </div>
+                            <div class="news-content">
+                                <div class="news-date">May 10, 2026</div>
+                                <h3>Community Feedback Update</h3>
+                                <p>Based on your feedback, we've implemented several quality-of-life improvements including faster loading times, better performance, and enhanced UI elements. Thank you for your continued support!</p>
+                                <button class="read-more">View Changelog</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+        
+        <!-- Sidebar Right -->
+        <aside class="sidebar-right">
+            <!-- 🟢 YOU CAN DUPLICATE THESE BLOCKS TO ADD MORE FRIENDS 🟢 -->
+            <div class="friend-slot">
+                <!-- PASTE FRIEND IMAGE LINK BELOW -->
+                <img src="avatar_friend1.webp" alt="friend">
+                <div class="status online"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend2.webp" alt="friend">
+                <div class="status ingame"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend3.webp" alt="friend">
+                <div class="status busy"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend4.gif" alt="friend">
+                <div class="status offline"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend5.webp" alt="friend">
+                <div class="status offline"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend6.webp" alt="friend">
+                <div class="status online"></div>
+            </div>
+
+            <div class="friend-slot">
+                <img src="avatar_friend7.webp" alt="friend">
+                <div class="status ingame"></div>
+            </div>
+
+            
+            <div class="friend-slot">
+                <img src="avatar_friend8.webp" alt="friend">
+                <div class="status ingame"></div>
+            </div>            
+
+            <div class="friend-slot">
+                <img src="avatar_friend9.webp" alt="friend">
+                <div class="status busy"></div>
+            </div>
+            <!-- 🟢 ADD NEW FRIENDS ABOVE THIS BUTTON 🟢 -->
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a059ff3a2c31b2a2',t:'MTc4MDQ0MDQxNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
