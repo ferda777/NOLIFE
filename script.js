@@ -4,10 +4,82 @@ document.addEventListener('DOMContentLoaded', () => {
     const navBtns = document.querySelectorAll('.nav-btn');
     const sidebarIcons = document.querySelectorAll('.sidebar-menu .icon-slot[data-target]');
 
+    // Video visibility observer to prevent lag
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const el = entry.target;
+            if (entry.isIntersecting) {
+                if (document.getElementById('gallery-view').classList.contains('active')) {
+                    if (el.tagName === 'VIDEO') {
+                        el.play().catch(() => {});
+                    } else if (el.tagName === 'IFRAME') {
+                        // Capture initial src if not already stored
+                        if (!el.getAttribute('data-src-active')) {
+                            el.setAttribute('data-src-active', el.src);
+                        }
+                        // Reload src to start playing if it was cleared
+                        const src = el.getAttribute('data-src-active');
+                        if (src && el.src !== src) el.src = src;
+                    }
+                }
+            } else {
+                if (el.tagName === 'VIDEO') {
+                    el.pause();
+                } else if (el.tagName === 'IFRAME') {
+                    // Clear src to stop playback and save resources
+                    if (el.src !== 'about:blank') {
+                        el.setAttribute('data-src-active', el.src);
+                        el.src = 'about:blank';
+                    }
+                }
+            }
+        });
+    }, { threshold: 0.1 });
+
     function activateView(targetId) {
         views.forEach(v => v.classList.remove('active'));
         const targetView = document.getElementById(targetId);
         if (targetView) targetView.classList.add('active');
+
+        // Music logic for Gallery view
+        if (targetId === 'gallery-view') {
+            // If music is playing, remember that we should resume it later and pause now
+            if (isPlaying) {
+                audio.pause();
+                if (equalizer) equalizer.classList.remove('playing');
+                if (playerBox) playerBox.classList.remove('playing');
+                if (playIcon) playIcon.className = 'fa-solid fa-play';
+                // Note: we don't change isPlaying to false because we want to know it WAS playing
+            }
+        } else {
+            // If we are leaving gallery and music was supposed to be playing
+            if (isPlaying) {
+                audio.play().catch(() => {});
+                if (equalizer) equalizer.classList.add('playing');
+                if (playerBox) playerBox.classList.add('playing');
+                if (playIcon) playIcon.className = 'fa-solid fa-pause';
+            }
+        }
+
+        // Optimized autoplay: only play visible videos (including YT iframes)
+        if (targetId === 'gallery-view') {
+            document.querySelectorAll('.gallery-item video, .gallery-item .yt-thumb-player').forEach(v => {
+                videoObserver.observe(v);
+            });
+        } else {
+            // Stop all videos when leaving gallery
+            document.querySelectorAll('.gallery-item video, .gallery-item .yt-thumb-player').forEach(v => {
+                if (v.tagName === 'VIDEO') {
+                    v.pause();
+                } else if (v.tagName === 'IFRAME') {
+                    if (v.src !== 'about:blank') {
+                        v.setAttribute('data-src-active', v.src);
+                        v.src = 'about:blank';
+                    }
+                }
+                videoObserver.unobserve(v);
+            });
+        }
 
         navBtns.forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
@@ -144,10 +216,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Gallery Tab Filtering
+    // ── GALLERY & LIGHTBOX ──────────────────────────────────
     const galleryTabs  = document.querySelectorAll('.gallery-tab');
     const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox      = document.getElementById('media-lightbox');
+    const lbContainer  = document.getElementById('lightbox-media-container');
+    const lbClose      = lightbox.querySelector('.lightbox-close');
+    const lbOverlay    = lightbox.querySelector('.lightbox-overlay');
 
+    // Tab Filtering
     galleryTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             galleryTabs.forEach(t => t.classList.remove('active'));
@@ -165,21 +242,108 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Video Playback Control
-    document.querySelectorAll('.gallery-item.video').forEach(item => {
-        const video       = item.querySelector('video');
-        const playOverlay = item.querySelector('.play-overlay');
+    // Lightbox Logic
+    function openLightbox(element) {
+        lbContainer.innerHTML = '';
+        const isVideo = element.classList.contains('video');
+        const videoType = element.getAttribute('data-video-type');
+        
+        // Pause all background gallery videos to save performance
+        document.querySelectorAll('.gallery-item video, .gallery-item .yt-thumb-player').forEach(v => {
+            if (v.tagName === 'VIDEO') {
+                v.pause();
+            } else if (v.tagName === 'IFRAME') {
+                if (v.src !== 'about:blank') {
+                    v.setAttribute('data-src-active', v.src);
+                    v.src = 'about:blank';
+                }
+            }
+        });
 
-        if (video && playOverlay) {
-            const toggle = () => {
-                if (video.paused) { video.play();  playOverlay.style.opacity = '0'; }
-                else              { video.pause(); playOverlay.style.opacity = '1'; }
-            };
-            playOverlay.addEventListener('click', toggle);
-            video.addEventListener('click', toggle);
-            video.addEventListener('ended', () => { playOverlay.style.opacity = '1'; });
+        // Disable background glow animations for performance
+        document.querySelectorAll('.ambient-glow').forEach(glow => {
+            glow.style.display = 'none';
+        });
+
+        if (isVideo) {
+            if (videoType === 'youtube') {
+                const videoId = element.getAttribute('data-src');
+                const iframe = document.createElement('iframe');
+                // Added parameters to hide as much YouTube UI as possible
+                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=${window.location.origin}`;
+                iframe.width = "100%";
+                iframe.height = "100%";
+                iframe.frameBorder = "0";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                iframe.allowFullscreen = true;
+                lbContainer.appendChild(iframe);
+            } else {
+                const originalVideo = element.querySelector('video');
+                const newVideo = document.createElement('video');
+                newVideo.src = originalVideo.src;
+                newVideo.controls = true;
+                newVideo.loop = true;
+                newVideo.style.width = '100%';
+                newVideo.style.height = '100%';
+                newVideo.preload = 'auto'; // Preload for smoother start
+                lbContainer.appendChild(newVideo);
+                
+                newVideo.oncanplay = () => {
+                    newVideo.classList.add('ready');
+                };
+
+                // Small delay to let transition finish before playing
+                setTimeout(() => {
+                    newVideo.play().catch(() => {});
+                }, 300);
+            }
+        } else {
+            const originalImg = element.querySelector('img');
+            const newImg = document.createElement('img');
+            newImg.src = originalImg.src;
+            lbContainer.appendChild(newImg);
         }
+
+        lightbox.classList.add('active');
+        tabletFrame.classList.add('lightbox-active'); // Add blur to tablet content
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        tabletFrame.classList.remove('lightbox-active'); // Remove blur from tablet content
+        
+        // Re-enable background animations
+        document.querySelectorAll('.ambient-glow').forEach(glow => {
+            glow.style.display = 'block';
+        });
+
+        // Resume visible gallery videos
+        if (document.getElementById('gallery-view').classList.contains('active')) {
+            document.querySelectorAll('.gallery-item video, .gallery-item .yt-thumb-player').forEach(v => {
+                // The observer will handle playing them if they are visible
+                videoObserver.unobserve(v);
+                videoObserver.observe(v);
+            });
+        }
+
+        setTimeout(() => {
+            lbContainer.innerHTML = '';
+            document.body.style.overflow = '';
+        }, 400); // Wait for animation
+    }
+
+    galleryItems.forEach(item => {
+        item.addEventListener('click', () => openLightbox(item));
     });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbOverlay.addEventListener('click', closeLightbox);
+
+    // Prevent closing when clicking the media itself
+    lbContainer.addEventListener('click', (e) => e.stopPropagation());
+
+    // ────────────────────────────────────────────────────────
 
     // Particles (disabled for performance)
     const particleContainer = document.getElementById('particles');
